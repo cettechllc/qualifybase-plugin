@@ -9,6 +9,8 @@ Before the first workspace operation, use `get_account_info`. Confirm the intend
 
 For availability, use `list_calendars` when the correct calendar is unclear and `check_availability` for the requested window. Offer a few suitable slots. Availability can change before a booking is saved; an unavailable slot requires a fresh check.
 
+Booking, rescheduling, and cancelling are on the QualifyBase Pro plan. If those tools are absent, say the workspace's plan does not include them and point to the dashboard; availability and appointment reads still work.
+
 For booking, identify an existing lead with `list_leads`/`get_lead`, or use the `lead-review` workflow for an explicitly requested new lead. Choose a returned available slot. Show the lead, calendar, start/end time, timezone, and intended booking status. Save only the booking the user requested or approved using `book_appointment`. Identical requests are idempotent, but do not change their details merely to retry.
 
 For rescheduling, use `list_appointments` to identify the exact appointment. Confirm an ambiguous match with the user. Inspect replacement availability and use `reschedule_appointment` with only the requested changed fields. Changing details may affect the workspace's connected external calendar.

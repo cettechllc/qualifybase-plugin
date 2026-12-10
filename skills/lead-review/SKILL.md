@@ -9,9 +9,11 @@ Before the first workspace operation, call `get_account_info` and confirm the ex
 
 Use `list_leads` with the smallest useful search or filter. For one lead use `get_lead`, and use `get_lead_calls` or `get_conversation_messages` when reasons need evidence. A qualification score or AI-generated overview is supporting context, not a customer quote or proof of why someone lost interest. Distinguish booked/converted stages from won sales. `get_lead_insights` is useful for exact aggregate totals, and its date filters select leads **created** in the period.
 
+For "how many" questions use `count_leads` and `count_deals` instead of adding up lists: they count by source, stage, owner, country, month, or a custom field, and `count_leads` can say how many leads reached a deal stage. `list_workspace_options` turns a stage, person, source, or field name into its id. `list_deals`, `list_notes`, `get_lead_history`, and `list_activities` have the records behind a number.
+
 For a prioritization answer, give a short list with the lead, observed reason for attention, and recommended next action. State the filters and any coverage limit. Do not imply that a limited list covers the whole workspace. Hide unnecessary phone numbers, emails, and sensitive conversation details.
 
-For requested writes, identify the exact lead and changed fields first:
+For requested writes, identify the exact lead and changed fields first. `create_lead` and `update_lead` are on the QualifyBase Pro plan; if they are absent, say the workspace's plan does not include them and point to the dashboard:
 
 - `create_lead` requires a phone number or email. Search for likely duplicates. External source and ID can make a create request update an existing lead; explain that effect when relevant.
 - Leave `agent_id` unset unless the user specifically wants outbound routing and supplies or confirms the intended agent. Do not create a lead merely to test a read workflow.
